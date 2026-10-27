@@ -108,6 +108,8 @@ Dentro da pasta **`Avaliação de JCRPGPD`**, basta dar um duplo clique nos arqu
 
 ### Opção 2: Pelo Terminal / PowerShell
 
+> **Linux/macOS:** troque o separador `;` por `:` no classpath (`-cp`) dos comandos abaixo.
+
 1. **Acessar a pasta do projeto:**
    ```bash
    cd "Avaliação de JCRPGPD"
