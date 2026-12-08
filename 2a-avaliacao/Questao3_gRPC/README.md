@@ -1,6 +1,6 @@
 # Questão 3 — Exemplo de gRPC em Java
 
-O texto de pesquisa (até 2 páginas) está em [PESQUISA_gRPC.md](PESQUISA_gRPC.md).
+O texto de pesquisa (até 2 páginas) está em [PESQUISA_gRPC.pdf](PESQUISA_gRPC.pdf).
 
 ## Estrutura
 

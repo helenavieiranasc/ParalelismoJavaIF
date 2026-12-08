@@ -5,9 +5,9 @@ Equipe: Camila Ribeiro, Helena Vieira e Maria Clara Pastor
 
 | Questão | Pasta | Conteúdo |
 |---|---|---|
-| 1ª: Soma dos quadrados (sockets TCP) | [Questoes1e2_Sockets](Questoes1e2_Sockets/README.md) | Coordenador + trabalhadores; modos sequencial, concorrente, paralelo com e sem afinidade; 1/2/4/8 clientes; gráficos e análise |
-| 2ª: Contagem de primos (sockets TCP) | [Questoes1e2_Sockets](Questoes1e2_Sockets/README.md) | Mesma arquitetura da 1ª, com crivo de Eratóstenes segmentado |
-| 3ª: Pesquisa sobre gRPC + exemplo em Java | [Questao3_gRPC](Questao3_gRPC/README.md) | [Texto de pesquisa](Questao3_gRPC/PESQUISA_gRPC.md) e projeto Maven com servidor e cliente gRPC |
+| 1ª: Soma dos quadrados (sockets TCP) | [Relatório](Questoes1e2_Sockets/Relatorio_Questoes1e2.pdf) | Coordenador + trabalhadores; modos sequencial, concorrente, paralelo com e sem afinidade; 1/2/4/8 clientes; gráficos e análise |
+| 2ª: Contagem de primos (sockets TCP) | [Relatório](Questoes1e2_Sockets/Relatorio_Questoes1e2.pdf) | Mesma arquitetura da 1ª, com crivo de Eratóstenes segmentado |
+| 3ª: Pesquisa sobre gRPC + exemplo em Java | [Questao3_gRPC](Questao3_gRPC/README.md) | [Texto de pesquisa](Questao3_gRPC/PESQUISA_gRPC.pdf) e projeto Maven com servidor e cliente gRPC |
 
 ## Outros arquivos
 

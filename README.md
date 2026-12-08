@@ -16,8 +16,8 @@ ParalelismoJavaIF/
 ├── 2a-avaliacao/                # 2ª avaliação
 │   ├── README.md                #   visão geral das três questões
 │   ├── apresentacao.bat         #   menu para rodar as três questões (Windows)
-│   ├── Questoes1e2_Sockets/     #   questões 1 e 2: código, bibliotecas, scripts, resultados e análise
-│   ├── Questao3_gRPC/           #   questão 3: pesquisa (MD e PDF) e projeto Maven com servidor e cliente
+│   ├── Questoes1e2_Sockets/     #   questões 1 e 2: código, bibliotecas, scripts, resultados e relatório (PDF)
+│   ├── Questao3_gRPC/           #   questão 3: pesquisa (PDF) e projeto Maven com servidor e cliente
 │   └── slides/                  #   slides da apresentação
 ├── LICENSE
 └── README.md
