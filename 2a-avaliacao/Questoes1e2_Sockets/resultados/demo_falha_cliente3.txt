@@ -1,0 +1,4 @@
+[cliente3] conectado a localhost:5070 (modo=PARALELO, threads=4, cpu-base=8)
+[cliente3] bloco 1 [200000001, 400000000] -> 10257389 (115 ms)
+[cliente3] bloco 4 [800000001, 1000000000] -> 9701355 (76 ms)
+[cliente3] SIMULANDO QUEDA durante o bloco 7 [1400000001, 1600000000]!

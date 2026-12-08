@@ -1,0 +1,7 @@
+@echo off
+chcp 65001 > nul
+cd /d "%~dp0"
+call "%~dp0ambiente.bat"
+call compilar.bat || exit /b 1
+java -cp "bin;lib/*" jcrpgpd.benchmark.TesteLocal
+pause

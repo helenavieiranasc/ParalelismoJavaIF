@@ -1,0 +1,38 @@
+// Contrato do serviço (IDL do gRPC). A partir deste arquivo o protoc gera, em Java:
+//  - as classes das mensagens (Intervalo, Resultado, Progresso) com serialização binária Protobuf;
+//  - a classe CalculoServiceGrpc, com a base do servidor (CalculoServiceImplBase) e os stubs do cliente.
+syntax = "proto3";
+
+package jcrpgpd.grpc;
+
+option java_multiple_files = true;
+option java_package = "jcrpgpd.grpc";
+option java_outer_classname = "CalculoProto";
+
+// Mesmo problema das questões 1 e 2, agora exposto como chamada de procedimento remoto.
+service CalculoService {
+  // RPC unário: um pedido -> uma resposta.
+  rpc SomarQuadrados (Intervalo) returns (Resultado);
+  rpc ContarPrimos (Intervalo) returns (Resultado);
+
+  // RPC com streaming do servidor: um pedido -> várias respostas (progresso parcial).
+  rpc ContarPrimosComProgresso (Intervalo) returns (stream Progresso);
+}
+
+message Intervalo {
+  int64 inicio = 1;
+  int64 fim = 2;
+}
+
+message Resultado {
+  string valor = 1;      // string: a soma dos quadrados pode exceder 64 bits
+  int64 tempo_ms = 2;
+  string servidor = 3;
+}
+
+message Progresso {
+  int64 processado_ate = 1;
+  int64 contagem_parcial = 2;
+  double percentual = 3;
+  bool concluido = 4;
+}

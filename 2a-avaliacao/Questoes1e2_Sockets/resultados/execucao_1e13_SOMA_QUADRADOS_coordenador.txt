@@ -1,0 +1,17 @@
+﻿[Coordenador] Coordenador: problema=SOMA_QUADRADOS N=10.000.000.000.000 bloco=10.000.000.000 blocos=1000 (pendentes=1000) porta=5080 aguardando 2 trabalhador(es)
+[Coordenador] Conectou: cliente2@127.0.0.1 (modo=PARALELO, threads=8)
+[Coordenador] Conectou: cliente1@127.0.0.1 (modo=PARALELO, threads=8)
+[Coordenador] Todos os trabalhadores conectados. Distribuindo blocos...
+[Coordenador] Progresso: 100/1000 blocos
+[Coordenador] Progresso: 200/1000 blocos
+[Coordenador] Progresso: 300/1000 blocos
+[Coordenador] Progresso: 400/1000 blocos
+[Coordenador] Progresso: 500/1000 blocos
+[Coordenador] Progresso: 600/1000 blocos
+[Coordenador] Progresso: 700/1000 blocos
+[Coordenador] Progresso: 800/1000 blocos
+[Coordenador] Progresso: 900/1000 blocos
+[Coordenador] Progresso: 1000/1000 blocos
+[Coordenador] RESULTADO FINAL = 333333333333383333333333335000000000000  (tempo 1.212.328 ms, reenvios 0)
+[Coordenador] Blocos por trabalhador: {cliente1@127.0.0.1=500, cliente2@127.0.0.1=500}
+Confer�ncia: OK

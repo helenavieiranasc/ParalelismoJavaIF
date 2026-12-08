@@ -1,0 +1,17 @@
+﻿[Coordenador] Coordenador: problema=PRIMOS N=10.000.000.000.000 bloco=10.000.000.000 blocos=1000 (pendentes=1000) porta=5081 aguardando 2 trabalhador(es)
+[Coordenador] Conectou: cliente2@127.0.0.1 (modo=PARALELO, threads=8)
+[Coordenador] Conectou: cliente1@127.0.0.1 (modo=PARALELO, threads=8)
+[Coordenador] Todos os trabalhadores conectados. Distribuindo blocos...
+[Coordenador] Progresso: 100/1000 blocos
+[Coordenador] Progresso: 200/1000 blocos
+[Coordenador] Progresso: 300/1000 blocos
+[Coordenador] Progresso: 400/1000 blocos
+[Coordenador] Progresso: 500/1000 blocos
+[Coordenador] Progresso: 600/1000 blocos
+[Coordenador] Progresso: 700/1000 blocos
+[Coordenador] Progresso: 800/1000 blocos
+[Coordenador] Progresso: 900/1000 blocos
+[Coordenador] Progresso: 1000/1000 blocos
+[Coordenador] RESULTADO FINAL = 346065536839  (tempo 2.655.713 ms, reenvios 0)
+[Coordenador] Blocos por trabalhador: {cliente1@127.0.0.1=507, cliente2@127.0.0.1=493}
+Confer�ncia: OK

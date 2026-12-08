@@ -1,3 +1,32 @@
+# Programação Paralela e Distribuída (JCRPGPD)
+
+Repositório com os dois trabalhos avaliativos da disciplina JCRPGPD (IFSP Câmpus Jacareí, Prof. Lineu Mialaret, 2º semestre de 2026), desenvolvidos pela equipe Camila Ribeiro, Helena Vieira e Maria Clara Pastor em momentos diferentes do semestre.
+
+| Trabalho | Tema | Onde está |
+|---|---|---|
+| **1ª avaliação** | Análise paralela de transações financeiras (paralelismo de dados e afinidade de CPU) | Pasta [`Avaliação de JCRPGPD`](Avaliação%20de%20JCRPGPD) e os PDFs na raiz |
+| **2ª avaliação** | Soma dos quadrados e contagem de primos distribuídas com sockets TCP, e pesquisa com exemplo de gRPC | Pasta [`2a-avaliacao`](2a-avaliacao/README.md) |
+
+## Organização
+
+```text
+ParalelismoJavaIF/
+├── Avaliação de JCRPGPD/        # 1ª avaliação: código, bibliotecas, scripts e resultados
+├── *.pdf                        # 1ª avaliação: requisitos, relatórios e slides
+├── 2a-avaliacao/                # 2ª avaliação
+│   ├── README.md                #   visão geral das três questões
+│   ├── apresentacao.bat         #   menu para rodar as três questões (Windows)
+│   ├── Questoes1e2_Sockets/     #   questões 1 e 2: código, bibliotecas, scripts, resultados e análise
+│   ├── Questao3_gRPC/           #   questão 3: pesquisa (MD e PDF) e projeto Maven com servidor e cliente
+│   └── slides/                  #   slides da apresentação
+├── LICENSE
+└── README.md
+```
+
+A documentação completa da 2ª avaliação está em [2a-avaliacao/README.md](2a-avaliacao/README.md). **Todo o conteúdo abaixo é a documentação original da 1ª avaliação.**
+
+---
+
 # Análise Paralela de Transações Financeiras com Java
 
 > **1ª Avaliação da Disciplina de Programação Paralela e Distribuída (JCRPGPD)**  

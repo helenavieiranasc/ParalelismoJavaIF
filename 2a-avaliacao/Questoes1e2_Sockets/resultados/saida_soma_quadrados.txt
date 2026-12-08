@@ -1,0 +1,40 @@
+﻿==== BENCHMARK SOMA_QUADRADOS | N=20,000,000,000 | bloco=156,250,000 | n�cleos l�gicos=16 ====
+  clientes=1  modo=SEQUENCIAL          threads/cliente=1   tempo=  16,674 ms  [OK]
+  clientes=1  modo=CONCORRENTE         threads/cliente=16  tempo=  17,464 ms  [OK]
+  clientes=1  modo=PARALELO            threads/cliente=16  tempo=   2,342 ms  [OK]
+  clientes=1  modo=PARALELO_AFINIDADE  threads/cliente=16  tempo=   3,619 ms  [OK]
+  clientes=2  modo=SEQUENCIAL          threads/cliente=1   tempo=   8,762 ms  [OK]
+  clientes=2  modo=CONCORRENTE         threads/cliente=8   tempo=   9,072 ms  [OK]
+  clientes=2  modo=PARALELO            threads/cliente=8   tempo=   2,151 ms  [OK]
+  clientes=2  modo=PARALELO_AFINIDADE  threads/cliente=8   tempo=   2,655 ms  [OK]
+  clientes=4  modo=SEQUENCIAL          threads/cliente=1   tempo=   5,603 ms  [OK]
+  clientes=4  modo=CONCORRENTE         threads/cliente=4   tempo=   4,612 ms  [OK]
+  clientes=4  modo=PARALELO            threads/cliente=4   tempo=   2,172 ms  [OK]
+  clientes=4  modo=PARALELO_AFINIDADE  threads/cliente=4   tempo=   2,375 ms  [OK]
+  clientes=8  modo=SEQUENCIAL          threads/cliente=1   tempo=   2,863 ms  [OK]
+  clientes=8  modo=CONCORRENTE         threads/cliente=2   tempo=   3,187 ms  [OK]
+  clientes=8  modo=PARALELO            threads/cliente=2   tempo=   2,331 ms  [OK]
+  clientes=8  modo=PARALELO_AFINIDADE  threads/cliente=2   tempo=   2,540 ms  [OK]
+
+--------------------------------------------------------------------------------------------------------
+Clientes  Modo                 Thr/cli    N�cleos  Tempo (ms)   Speedup   Efici�ncia  Confer�ncia    
+--------------------------------------------------------------------------------------------------------
+1         SEQUENCIAL           1          1        16674        1.00      100.0     % OK             
+1         CONCORRENTE          16         1        17464        0.95      95.5      % OK             
+1         PARALELO             16         16       2342         7.12      44.5      % OK             
+1         PARALELO_AFINIDADE   16         16       3619         4.61      28.8      % OK             
+2         SEQUENCIAL           1          2        8762         1.90      95.1      % OK             
+2         CONCORRENTE          8          2        9072         1.84      91.9      % OK             
+2         PARALELO             8          16       2151         7.75      48.4      % OK             
+2         PARALELO_AFINIDADE   8          16       2655         6.28      39.3      % OK             
+4         SEQUENCIAL           1          4        5603         2.98      74.4      % OK             
+4         CONCORRENTE          4          4        4612         3.62      90.4      % OK             
+4         PARALELO             4          16       2172         7.68      48.0      % OK             
+4         PARALELO_AFINIDADE   4          16       2375         7.02      43.9      % OK             
+8         SEQUENCIAL           1          8        2863         5.82      72.8      % OK             
+8         CONCORRENTE          2          8        3187         5.23      65.4      % OK             
+8         PARALELO             2          16       2331         7.15      44.7      % OK             
+8         PARALELO_AFINIDADE   2          16       2540         6.56      41.0      % OK             
+--------------------------------------------------------------------------------------------------------
+Linha de base (1 cliente, sequencial): 16,674 ms
+CSV salvo em C:\Users\Usu�rio\Downloads\ProvaPPD2\Questoes1e2_Sockets\resultados\resultados_soma_quadrados.csv

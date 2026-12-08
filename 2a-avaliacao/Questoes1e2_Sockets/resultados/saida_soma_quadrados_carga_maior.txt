@@ -1,0 +1,24 @@
+﻿==== BENCHMARK SOMA_QUADRADOS | N=200,000,000,000 | bloco=400,000,000 | n�cleos l�gicos=16 ====
+  clientes=1  modo=PARALELO            threads/cliente=16  tempo=  21,801 ms  [OK]
+  clientes=1  modo=PARALELO_AFINIDADE  threads/cliente=16  tempo=  33,885 ms  [OK]
+  clientes=2  modo=PARALELO            threads/cliente=8   tempo=  22,455 ms  [OK]
+  clientes=2  modo=PARALELO_AFINIDADE  threads/cliente=8   tempo=  23,894 ms  [OK]
+  clientes=4  modo=PARALELO            threads/cliente=4   tempo=  24,203 ms  [OK]
+  clientes=4  modo=PARALELO_AFINIDADE  threads/cliente=4   tempo=  24,603 ms  [OK]
+  clientes=8  modo=PARALELO            threads/cliente=2   tempo=  24,615 ms  [OK]
+  clientes=8  modo=PARALELO_AFINIDADE  threads/cliente=2   tempo=  25,473 ms  [OK]
+
+--------------------------------------------------------------------------------------------------------
+Clientes  Modo                 Thr/cli    N�cleos  Tempo (ms)   Speedup   Efici�ncia  Confer�ncia    
+--------------------------------------------------------------------------------------------------------
+1         PARALELO             16         16       21801        7.65      47.8      % OK             
+1         PARALELO_AFINIDADE   16         16       33885        4.92      30.8      % OK             
+2         PARALELO             8          16       22455        7.43      46.4      % OK             
+2         PARALELO_AFINIDADE   8          16       23894        6.98      43.6      % OK             
+4         PARALELO             4          16       24203        6.89      43.1      % OK             
+4         PARALELO_AFINIDADE   4          16       24603        6.78      42.4      % OK             
+8         PARALELO             2          16       24615        6.77      42.3      % OK             
+8         PARALELO_AFINIDADE   2          16       25473        6.55      40.9      % OK             
+--------------------------------------------------------------------------------------------------------
+Linha de base (1 cliente, sequencial): 166,740 ms
+CSV salvo em C:\Users\Usu�rio\Downloads\ProvaPPD2\Questoes1e2_Sockets\resultados\resultados_soma_quadrados_carga_maior.csv

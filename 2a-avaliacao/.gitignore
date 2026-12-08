@@ -1,0 +1,6 @@
+# arquivos gerados na compilação e na execução
+bin/
+target/
+*.class
+*.log
+dependency-reduced-pom.xml

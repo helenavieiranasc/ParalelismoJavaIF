@@ -1,0 +1,24 @@
+﻿==== BENCHMARK PRIMOS | N=100,000,000,000 | bloco=200,000,000 | n�cleos l�gicos=16 ====
+  clientes=1  modo=PARALELO            threads/cliente=16  tempo=  15,188 ms  [OK]
+  clientes=1  modo=PARALELO_AFINIDADE  threads/cliente=16  tempo=  15,238 ms  [OK]
+  clientes=2  modo=PARALELO            threads/cliente=8   tempo=  13,715 ms  [OK]
+  clientes=2  modo=PARALELO_AFINIDADE  threads/cliente=8   tempo=  13,250 ms  [OK]
+  clientes=4  modo=PARALELO            threads/cliente=4   tempo=  12,535 ms  [OK]
+  clientes=4  modo=PARALELO_AFINIDADE  threads/cliente=4   tempo=  12,460 ms  [OK]
+  clientes=8  modo=PARALELO            threads/cliente=2   tempo=  12,071 ms  [OK]
+  clientes=8  modo=PARALELO_AFINIDADE  threads/cliente=2   tempo=  11,988 ms  [OK]
+
+--------------------------------------------------------------------------------------------------------
+Clientes  Modo                 Thr/cli    N�cleos  Tempo (ms)   Speedup   Efici�ncia  Confer�ncia    
+--------------------------------------------------------------------------------------------------------
+1         PARALELO             16         16       15188        1.00      6.3       % OK             
+1         PARALELO_AFINIDADE   16         16       15238        1.00      6.2       % OK             
+2         PARALELO             8          16       13715        1.11      6.9       % OK             
+2         PARALELO_AFINIDADE   8          16       13250        1.15      7.2       % OK             
+4         PARALELO             4          16       12535        1.21      7.6       % OK             
+4         PARALELO_AFINIDADE   4          16       12460        1.22      7.6       % OK             
+8         PARALELO             2          16       12071        1.26      7.9       % OK             
+8         PARALELO_AFINIDADE   2          16       11988        1.27      7.9       % OK             
+--------------------------------------------------------------------------------------------------------
+Linha de base (1 cliente, sequencial): 15,188 ms
+CSV salvo em C:\Users\Usu�rio\Downloads\ProvaPPD2\Questoes1e2_Sockets\resultados\resultados_primos_carga_maior.csv

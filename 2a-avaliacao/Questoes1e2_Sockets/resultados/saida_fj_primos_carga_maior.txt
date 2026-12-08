@@ -1,0 +1,16 @@
+﻿==== BENCHMARK PRIMOS | N=100,000,000,000 | bloco=200,000,000 | n�cleos l�gicos=16 ====
+  clientes=1  modo=FORKJOIN            threads/cliente=16  tempo=  13,334 ms  [OK]
+  clientes=2  modo=FORKJOIN            threads/cliente=8   tempo=  12,831 ms  [OK]
+  clientes=4  modo=FORKJOIN            threads/cliente=4   tempo=  12,019 ms  [OK]
+  clientes=8  modo=FORKJOIN            threads/cliente=2   tempo=  13,402 ms  [OK]
+
+--------------------------------------------------------------------------------------------------------
+Clientes  Modo                 Thr/cli    N�cleos  Tempo (ms)   Speedup   Efici�ncia  Confer�ncia    
+--------------------------------------------------------------------------------------------------------
+1         FORKJOIN             16         16       13334        1.14      7.1       % OK             
+2         FORKJOIN             8          16       12831        1.18      7.4       % OK             
+4         FORKJOIN             4          16       12019        1.26      7.9       % OK             
+8         FORKJOIN             2          16       13402        1.13      7.1       % OK             
+--------------------------------------------------------------------------------------------------------
+Linha de base (1 cliente, sequencial): 15,188 ms
+CSV salvo em C:\Users\Usu�rio\Downloads\ProvaPPD2\Questoes1e2_Sockets\resultados\fj_primos_carga_maior.csv

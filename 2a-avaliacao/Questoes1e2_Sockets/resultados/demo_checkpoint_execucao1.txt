@@ -1,0 +1,6 @@
+[Coordenador] Coordenador: problema=SOMA_QUADRADOS N=20.000.000.000 bloco=200.000.000 blocos=100 (pendentes=100) porta=5071 aguardando 1 trabalhador(es)
+[Coordenador] Conectou: cliente1@127.0.0.1 (modo=PARALELO, threads=2)
+[Coordenador] Todos os trabalhadores conectados. Distribuindo blocos...
+[Coordenador] Progresso: 10/100 blocos
+[Coordenador] Progresso: 20/100 blocos
+[Coordenador] Progresso: 30/100 blocos

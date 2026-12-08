@@ -1,0 +1,14 @@
+﻿[Coordenador] Checkpoint 'demo_checkpoint.txt': 38 bloco(s) j� conclu�do(s) foram recuperados.
+[Coordenador] Coordenador: problema=SOMA_QUADRADOS N=20.000.000.000 bloco=200.000.000 blocos=100 (pendentes=62) porta=5071 aguardando 1 trabalhador(es)
+[Coordenador] Conectou: cliente1@127.0.0.1 (modo=PARALELO, threads=2)
+[Coordenador] Todos os trabalhadores conectados. Distribuindo blocos...
+[Coordenador] Progresso: 40/100 blocos
+[Coordenador] Progresso: 50/100 blocos
+[Coordenador] Progresso: 60/100 blocos
+[Coordenador] Progresso: 70/100 blocos
+[Coordenador] Progresso: 80/100 blocos
+[Coordenador] Progresso: 90/100 blocos
+[Coordenador] Progresso: 100/100 blocos
+[Coordenador] RESULTADO FINAL = 2666666666866666666670000000000  (tempo 9.193 ms, reenvios 0)
+[Coordenador] Blocos por trabalhador: {cliente1@127.0.0.1=62}
+Confer�ncia: OK
