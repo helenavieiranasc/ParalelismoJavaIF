@@ -12,16 +12,15 @@ ARQUIVOS = {
     "Questão 1 — Soma dos quadrados, carga maior (modos paralelos)": "resultados_soma_quadrados_carga_maior.csv",
     "Questão 2 — Contagem de primos, carga maior (modos paralelos)": "resultados_primos_carga_maior.csv",
 }
-MODOS = ["SEQUENCIAL", "CONCORRENTE", "PARALELO", "PARALELO_AFINIDADE", "FORKJOIN"]
+MODOS = ["SEQUENCIAL", "CONCORRENTE", "PARALELO", "PARALELO_AFINIDADE"]
 ROTULOS = {
     "SEQUENCIAL": "Sequencial (1 thread/cliente)",
     "CONCORRENTE": "Concorrente (T threads em 1 núcleo)",
     "PARALELO": "Paralelo (Executor) sem afinidade",
     "PARALELO_AFINIDADE": "Paralelo (Executor) com afinidade",
-    "FORKJOIN": "Paralelo Fork/Join",
 }
 CORES = {"SEQUENCIAL": "#7f7f7f", "CONCORRENTE": "#e3a21a", "PARALELO": "#1f77b4",
-         "PARALELO_AFINIDADE": "#d62728", "FORKJOIN": "#2ca02c"}
+         "PARALELO_AFINIDADE": "#d62728"}
 
 
 def ler(caminho):

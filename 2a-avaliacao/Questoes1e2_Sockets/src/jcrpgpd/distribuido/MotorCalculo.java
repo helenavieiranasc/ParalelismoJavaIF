@@ -5,9 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.Future;
-import java.util.concurrent.RecursiveTask;
 
 import jcrpgpd.comum.Afinidade;
 import jcrpgpd.comum.ModoExecucao;
@@ -35,10 +33,7 @@ public final class MotorCalculo implements AutoCloseable {
         this.cpuBase = cpuBase;
         boolean usaPool = modo == ModoExecucao.PARALELO || modo == ModoExecucao.PARALELO_AFINIDADE;
         this.pool = usaPool ? Executors.newFixedThreadPool(this.threads) : null;
-        this.forkJoin = (modo == ModoExecucao.FORKJOIN) ? new ForkJoinPool(this.threads) : null;
     }
-
-    private final ForkJoinPool forkJoin;
 
     public int getThreads() {
         return threads;
@@ -54,8 +49,6 @@ public final class MotorCalculo implements AutoCloseable {
                 return paralelo(problema, inicio, fim, false);
             case PARALELO_AFINIDADE:
                 return paralelo(problema, inicio, fim, true);
-            case FORKJOIN:
-                return forkJoin.invoke(new TarefaIntervalo(problema, inicio, fim, limiarForkJoin(inicio, fim)));
             default:
                 throw new IllegalStateException("Modo desconhecido: " + modo);
         }
@@ -129,46 +122,6 @@ public final class MotorCalculo implements AutoCloseable {
         return total;
     }
 
-    // ------------------------------------------------------------------ fork/join
-
-    /**
-     * Mesmo padrão da SomaQuadradosTask da Aula 39: se o intervalo é pequeno (<= limiar) calcula
-     * direto; senão divide ao meio, faz fork() da metade esquerda, compute() da direita e join().
-     */
-    static final class TarefaIntervalo extends RecursiveTask<BigInteger> {
-        private final Problema problema;
-        private final long inicio;
-        private final long fim;
-        private final long limiar;
-
-        TarefaIntervalo(Problema problema, long inicio, long fim, long limiar) {
-            this.problema = problema;
-            this.inicio = inicio;
-            this.fim = fim;
-            this.limiar = limiar;
-        }
-
-        @Override
-        protected BigInteger compute() {
-            if (fim - inicio + 1 <= limiar) return problema.calcular(inicio, fim);
-            long meio = inicio + (fim - inicio) / 2;
-            TarefaIntervalo esquerda = new TarefaIntervalo(problema, inicio, meio, limiar);
-            TarefaIntervalo direita = new TarefaIntervalo(problema, meio + 1, fim, limiar);
-            esquerda.fork();
-            BigInteger resultadoDireita = direita.compute();
-            return esquerda.join().add(resultadoDireita);
-        }
-    }
-
-    /**
-     * Limiar: ~8 folhas por thread (bom balanceamento via work-stealing) e no mínimo 10^6 números
-     * por folha, para diluir o custo fixo de preparar o crivo (primos-base) em cada folha.
-     */
-    private long limiarForkJoin(long inicio, long fim) {
-        long tamanho = fim - inicio + 1;
-        return Math.max(1_000_000L, tamanho / (threads * 8L));
-    }
-
     /** Divide [inicio, fim] em até {@code partes} sub-intervalos contíguos de tamanho ~igual. */
     static long[][] dividir(long inicio, long fim, int partes) {
         long tamanho = fim - inicio + 1;
@@ -189,6 +142,5 @@ public final class MotorCalculo implements AutoCloseable {
     @Override
     public void close() {
         if (pool != null) pool.shutdownNow();
-        if (forkJoin != null) forkJoin.shutdownNow();
     }
 }

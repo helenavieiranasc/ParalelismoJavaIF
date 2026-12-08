@@ -58,7 +58,7 @@ public final class Benchmark {
         List<Integer> clientes = new ArrayList<>();
         for (String s : a.texto("clientes", "1,2,4,8").split(",")) clientes.add(Integer.parseInt(s.trim()));
         List<ModoExecucao> modos = new ArrayList<>();
-        for (String s : a.texto("modos", "SEQUENCIAL,CONCORRENTE,PARALELO,PARALELO_AFINIDADE,FORKJOIN").split(","))
+        for (String s : a.texto("modos", "SEQUENCIAL,CONCORRENTE,PARALELO,PARALELO_AFINIDADE").split(","))
             modos.add(ModoExecucao.valueOf(s.trim().toUpperCase()));
 
         System.out.printf("==== BENCHMARK %s | N=%,d | bloco=%,d | núcleos lógicos=%d ====%n",

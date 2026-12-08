@@ -26,12 +26,5 @@ public enum ModoExecucao {
      * Paralelo com afinidade: igual ao anterior, mas cada thread é fixada em um núcleo lógico
      * distinto via OpenHFT Affinity (SetThreadAffinityMask no Windows / sched_setaffinity no Linux).
      */
-    PARALELO_AFINIDADE,
-
-    /**
-     * Paralelo com Fork/Join (Aulas 30, 31 e 39): RecursiveTask que divide o intervalo ao meio
-     * recursivamente até um limiar; as sub-tarefas são executadas por um ForkJoinPool com
-     * roubo de trabalho (work-stealing), sem afinidade.
-     */
-    FORKJOIN
+    PARALELO_AFINIDADE
 }

@@ -2,7 +2,7 @@
 chcp 65001 > nul
 rem Exemplo: trabalhador.bat 192.168.0.10 PARALELO_AFINIDADE 8
 rem          (IP do coordenador, modo, threads)
-rem Modos: SEQUENCIAL | CONCORRENTE | PARALELO | PARALELO_AFINIDADE | FORKJOIN
+rem Modos: SEQUENCIAL | CONCORRENTE | PARALELO | PARALELO_AFINIDADE
 cd /d "%~dp0"
 call "%~dp0ambiente.bat"
 if not exist bin call compilar.bat

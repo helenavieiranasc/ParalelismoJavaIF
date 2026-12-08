@@ -49,7 +49,6 @@ As definições seguem as Aulas 2 e 26: **concorrência** é a organização em 
 | `CONCORRENTE` | T objetos `Thread` dividem o bloco e acumulam num objeto compartilhado protegido por `synchronized`. **Todas as threads são fixadas no mesmo núcleo** (`Affinity.setAffinity(cpuBase)`), então o SO apenas as intercala | Concorrente e não paralelo |
 | `PARALELO` | `ExecutorService` (pool fixo de T threads) + `Callable`/`Future`; redução somando os `Future`s; o escalonador do SO escolhe os núcleos | Concorrente e paralelo |
 | `PARALELO_AFINIDADE` | Igual ao anterior, mas a tarefa *i* fixa sua thread no núcleo lógico `cpuBase + i` (OpenHFT Affinity, como na Aula 28; ExecutorService, como recomendado na Aula 31 para experimentos com afinidade) | Concorrente e paralelo, com afinidade |
-| `FORKJOIN` | `ForkJoinPool` com T threads + `RecursiveTask` no mesmo padrão da `SomaQuadradosTask` da Aula 39: divide o intervalo ao meio até um limiar, faz `fork()` da metade esquerda, `compute()` da direita e `join()`. O balanceamento vem do roubo de trabalho (*work-stealing*) | Concorrente e paralelo (divisão e conquista) |
 
 ### Núcleos de cálculo
 
@@ -64,8 +63,8 @@ Pré-requisito: JDK 17+ (testado com JDK 21) e, para os gráficos, Python 3 com 
 
 ```bat
 compilar.bat                        :: compila em .\bin
-testes.bat                          :: testes de corretude dos núcleos e dos 5 modos
-benchmark.bat                       :: bateria completa (1/2/4/8 clientes x 5 modos) + gráficos
+testes.bat                          :: testes de corretude dos núcleos e dos 4 modos
+benchmark.bat                       :: bateria completa (1/2/4/8 clientes x 4 modos) + gráficos
 ```
 
 **Em várias máquinas** (mesma rede):
@@ -85,7 +84,7 @@ java -cp "bin;lib/*" jcrpgpd.distribuido.Coordenador --problema SOMA_QUADRADOS -
 java -cp "bin;lib/*" jcrpgpd.distribuido.Trabalhador --host 192.168.0.10 --modo PARALELO --threads 8 --cpu-base 0
 ```
 
-Modos aceitos em `--modo`: `SEQUENCIAL`, `CONCORRENTE`, `PARALELO`, `PARALELO_AFINIDADE`, `FORKJOIN`.
+Modos aceitos em `--modo`: `SEQUENCIAL`, `CONCORRENTE`, `PARALELO`, `PARALELO_AFINIDADE`.
 
 (No Linux/macOS, troque `;` por `:` no classpath.) O cronômetro do coordenador começa quando todos os `--clientes` esperados se conectam, para não medir a inicialização das JVMs.
 
@@ -153,12 +152,12 @@ Modos aceitos em `--modo`: `SEQUENCIAL`, `CONCORRENTE`, `PARALELO`, `PARALELO_AF
 
 As execuções paralelas acima duram 1–3 s, curto demais para comparar com segurança "com" e "sem" afinidade. Por isso a comparação foi repetida com 10× mais trabalho.
 
-| Clientes × threads | Soma (N = 2·10¹¹): sem afinidade | com afinidade | Fork/Join | Primos (N = 10¹¹): sem afinidade | com afinidade | Fork/Join |
-|:-:|--:|--:|--:|--:|--:|--:|
-| 1 × 16 | 23,2 s | 26,2 s (+13 %) | 25,6 s | 15,19 s | 15,24 s (≈) | 13,33 s |
-| 2 × 8 | 22,5 s | 23,9 s (+6 %) | 25,2 s | 13,72 s | 13,25 s (−3 %) | 12,83 s |
-| 4 × 4 | 24,2 s | 24,6 s (+2 %) | 23,7 s | 12,54 s | 12,46 s (−1 %) | 12,02 s |
-| 8 × 2 | 24,6 s | 25,5 s (+3 %) | 24,1 s | 12,07 s | 11,99 s (−1 %) | 13,40 s |
+| Clientes × threads | Soma (N = 2·10¹¹): sem afinidade | com afinidade | Primos (N = 10¹¹): sem afinidade | com afinidade |
+|:-:|--:|--:|--:|--:|
+| 1 × 16 | 23,2 s | 26,2 s (+13 %) | 15,19 s | 15,24 s (≈) |
+| 2 × 8 | 22,5 s | 23,9 s (+6 %) | 13,72 s | 13,25 s (−3 %) |
+| 4 × 4 | 24,2 s | 24,6 s (+2 %) | 12,54 s | 12,46 s (−1 %) |
+| 8 × 2 | 24,6 s | 25,5 s (+3 %) | 12,07 s | 11,99 s (−1 %) |
 
 Para a soma, o tempo sequencial estimado é 166,7 s (10 × 16,67 s), o que dá **speedup ≈ 7,2** sem afinidade. π(10¹¹) = 4.118.054.813 conferiu em todas as execuções. A linha "1 × 16" da soma foi medida de novo com a máquina ociosa: a primeira medição (33,9 s com afinidade) coincidiu com outro processo pesado e foi descartada.
 
@@ -218,9 +217,7 @@ Conferência: OK
    - **Contagem de primos** (crivo, mais dependente da memória cache): afinidade **neutra ou levemente melhor** (−1 % a −3 % com 2, 4 e 8 clientes). Manter a thread no mesmo núcleo preserva na L1/L2 o segmento de 128 KiB e o vetor de próximos múltiplos, que era a vantagem esperada da afinidade (Aula 28: isolamento e localidade de cache).
    - **Conclusão**: a afinidade não acelera por si só. Ela compensa quando a localidade de cache importa e quando os núcleos estão reservados para a aplicação. Numa máquina compartilhada, com uma barreira por bloco, o escalonamento livre do SO tende a ser mais robusto. Isso coincide com o observado na 1ª avaliação, em que a afinidade só ajudou em 2 threads.
 
-6. **Fork/Join (RecursiveTask, Aula 39).** Ficou empatado com o ExecutorService: speedup de 7,2–7,8× na soma e 5,5–6,9× nos primos nas execuções curtas. Na carga maior, foi o mais rápido em 5 das 8 configurações (primos com 1, 2 e 4 clientes; soma com 4 e 8). A divisão recursiva com roubo de tarefas equilibra a carga sozinha, sem fixar quantas sub-tarefas cada thread recebe. Na carga maior, a diferença entre Executor, afinidade e Fork/Join ficou abaixo de 15 % em todos os casos.
-
-7. **N = 10¹³ medido** (seção 4.4): soma em 20 min 12 s e primos em 44 min 16 s, ambos exatos. A estimativa original, mantida abaixo para comparação, acertou a soma e subestimou os primos.
+6. **N = 10¹³ medido** (seção 4.4): soma em 20 min 12 s e primos em 44 min 16 s, ambos exatos. A estimativa original, mantida abaixo para comparação, acertou a soma e subestimou os primos.
 
    **Estimativa feita antes da execução para N = 10¹³** (extrapolada destas medições, nesta máquina): soma dos quadrados ≈ 2,3 h sequencial e ≈ 19 min com os 16 núcleos; contagem de primos ≈ 25–35 min em paralelo (o crivo cresce um pouco mais que linearmente). Com *M* máquinas iguais, o tempo se divide aproximadamente por *M*. Os blocos de 10¹⁰ sugeridos no enunciado (1000 blocos) mantêm o balanceamento e limitam a perda em caso de falha a um único bloco.
 
@@ -246,7 +243,7 @@ Questoes1e2_Sockets/
 
 ## Referências
 
-- MIALARET, L. *Notas de Aula de JCRPGPD*, Aulas 2, 26 (concorrência × paralelismo), 28 e 31 (afinidade de CPU, ExecutorService × Fork/Join), 37–39 (sockets e servidor paralelo). IFSP Jacareí, 2026.
+- MIALARET, L. *Notas de Aula de JCRPGPD*, Aulas 2, 26 (concorrência × paralelismo), 28 e 31 (afinidade de CPU, ExecutorService), 37–39 (sockets e servidor paralelo). IFSP Jacareí, 2026.
 - GOETZ, B. et al. *Java Concurrency in Practice*. Addison-Wesley, 2006.
 - OpenHFT. *Java-Thread-Affinity* v3.23.3. https://github.com/OpenHFT/Java-Thread-Affinity
 - O'NEILL, M. E. The Genuine Sieve of Eratosthenes. *Journal of Functional Programming*, 19(1), 2009.

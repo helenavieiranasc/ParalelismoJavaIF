@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 > nul
-rem Roda a bateria completa (1, 2, 4 e 8 clientes x 5 modos) das duas questoes e gera os graficos.
+rem Roda a bateria completa (1, 2, 4 e 8 clientes x 4 modos) das duas questoes e gera os graficos.
 cd /d "%~dp0"
 call "%~dp0ambiente.bat"
 call compilar.bat || exit /b 1
